@@ -35,7 +35,7 @@ const AccordionTrigger = React.forwardRef<
       {...props}
     >
       {index ? (
-        <span className="mt-1.5 shrink-0 font-sans text-[0.6875rem] tracking-[0.18em] text-espresso/40 tabular-nums">
+        <span className="mt-1.5 shrink-0 font-sans text-[0.6875rem] tracking-[0.18em] text-espresso/65 tabular-nums">
           {index}
         </span>
       ) : null}

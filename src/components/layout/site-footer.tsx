@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
           <div>
             <Wordmark className="h-8 w-auto" />
-            <p className="mt-6 max-w-[30ch] text-[0.875rem] leading-relaxed text-cream/45">
+            <p className="mt-6 max-w-[30ch] text-[0.875rem] leading-relaxed text-cream/60">
               Пекарня нью-йоркского печенья. Печём каждый день с семи утра на
               «Флаконе».
             </p>
@@ -18,7 +18,7 @@ export function SiteFooter() {
 
           <div className="grid gap-10 sm:grid-cols-3 lg:gap-16">
             <nav aria-label="Навигация в подвале">
-              <h2 className="eyebrow text-cream/35">Разделы</h2>
+              <h2 className="eyebrow text-cream/60">Разделы</h2>
               <ul className="mt-5 space-y-2.5">
                 {NAV.map((item) => (
                   <li key={item.href}>
@@ -34,7 +34,7 @@ export function SiteFooter() {
             </nav>
 
             <div>
-              <h2 className="eyebrow text-cream/35">Связаться</h2>
+              <h2 className="eyebrow text-cream/60">Связаться</h2>
               <ul className="mt-5 space-y-2.5 text-[0.9375rem] text-cream/70">
                 <li>
                   <a
@@ -52,12 +52,12 @@ export function SiteFooter() {
                     {BRAND.email}
                   </a>
                 </li>
-                <li className="text-cream/45">{BRAND.address.street}</li>
+                <li className="text-cream/60">{BRAND.address.street}</li>
               </ul>
             </div>
 
             <div>
-              <h2 className="eyebrow text-cream/35">Мы здесь</h2>
+              <h2 className="eyebrow text-cream/60">Мы здесь</h2>
               <ul className="mt-5 space-y-2.5 text-[0.9375rem] text-cream/70">
                 {BRAND.socials.map((social) => (
                   <li key={social.label}>
@@ -76,7 +76,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-cream/12 pt-7 text-[0.75rem] text-cream/35 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-cream/12 pt-7 text-[0.75rem] text-cream/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {BRAND.legalName}. Все права защищены.
           </p>

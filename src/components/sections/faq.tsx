@@ -1,10 +1,5 @@
-import { FAQ as ITEMS, BRAND } from "@/lib/content";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { BRAND } from "@/lib/content";
+import { FaqList } from "@/components/sections/faq-list";
 
 export function Faq() {
   return (
@@ -40,18 +35,7 @@ export function Faq() {
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6">
-            <Accordion type="single" collapsible className="border-b border-espresso/15">
-              {ITEMS.map((item, index) => (
-                <AccordionItem key={item.q} value={`faq-${index}`}>
-                  <AccordionTrigger index={String(index + 1).padStart(2, "0")}>
-                    {item.q}
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <p className="leading-[1.68]">{item.a}</p>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <FaqList />
           </div>
         </div>
       </div>

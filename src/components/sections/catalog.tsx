@@ -77,7 +77,7 @@ export function Catalog() {
         </ul>
 
         <div className="mt-16 flex flex-col items-center gap-4 text-center" data-reveal="up">
-          <p className="text-espresso/55">
+          <p className="text-espresso/65">
             Не можете выбрать — соберите коробку из шести или двенадцати штук.
           </p>
           <Button asChild size="lg" variant="outline">
@@ -104,6 +104,7 @@ function CookieCard({ cookie, index }: { cookie: Cookie; index: number }) {
           src={cookie.image}
           alt={cookie.alt}
           fill
+          quality={68}
           sizes="(max-width: 639px) 92vw, (max-width: 1279px) 46vw, 30vw"
           className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.055]"
         />

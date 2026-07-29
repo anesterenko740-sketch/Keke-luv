@@ -23,7 +23,7 @@ export function Contacts() {
                 <MapPin className="mt-1 size-[1.1rem] shrink-0 text-caramel" aria-hidden />
                 <span>
                   <span className="block text-[1.0625rem]">{BRAND.address.street}</span>
-                  <span className="mt-1 block text-[0.875rem] text-espresso/50">
+                  <span className="mt-1 block text-[0.875rem] text-espresso/62">
                     {BRAND.address.district}, {BRAND.address.city}
                   </span>
                 </span>
@@ -49,7 +49,7 @@ export function Contacts() {
             </address>
 
             <table className="mt-10 w-full max-w-[26rem] text-[0.9375rem]" data-reveal="up" data-reveal-delay="0.14">
-              <caption className="eyebrow mb-4 text-left text-espresso/40">
+              <caption className="eyebrow mb-4 text-left text-espresso/60">
                 Часы работы
               </caption>
               <tbody>
@@ -94,7 +94,7 @@ export function Contacts() {
                 data-zoom="1.06"
               />
             </div>
-            <p className="mt-5 max-w-[46ch] text-[0.875rem] leading-relaxed text-espresso/55">
+            <p className="mt-5 max-w-[46ch] text-[0.875rem] leading-relaxed text-espresso/65">
               Цех отделён от зала стеклом. Лучшее время зайти — с 7:30 до 9:00: как
               раз выходит первая партия, и её обычно дают попробовать.
             </p>

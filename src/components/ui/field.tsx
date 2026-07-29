@@ -10,7 +10,7 @@ export const Label = React.forwardRef<
   <LabelPrimitive.Root
     ref={ref}
     className={cn(
-      "eyebrow block text-current/55 transition-colors duration-300",
+      "eyebrow block text-current/70 transition-colors duration-300",
       className,
     )}
     {...props}
@@ -20,7 +20,7 @@ Label.displayName = "Label";
 
 const fieldBase = [
   "w-full rounded-none border-0 border-b border-current/25 bg-transparent",
-  "px-0 py-3 text-[1.0625rem] text-current placeholder:text-current/35",
+  "px-0 py-3 text-[1.0625rem] text-current placeholder:text-current/45",
   "transition-colors duration-300 outline-none",
   "focus:border-current/70 focus-visible:outline-none",
   "aria-[invalid=true]:border-berry",

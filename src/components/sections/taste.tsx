@@ -59,7 +59,7 @@ export function Taste() {
               data-reveal-delay="0.2"
             >
               «Если печенье не пачкает пальцы, значит, шоколада в нём мало».
-              <span className="mt-2 block font-sans text-[0.75rem] tracking-[0.16em] text-espresso/45 uppercase">
+              <span className="mt-2 block font-sans text-[0.75rem] tracking-[0.16em] text-espresso/65 uppercase">
                 Правило, которое висит у нас в цехе
               </span>
             </p>

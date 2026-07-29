@@ -21,7 +21,7 @@ export function Numbers() {
           <h2 className="display-md max-w-[22ch]" data-reveal="up">
             Всё, что можно измерить, —&nbsp;измерено
           </h2>
-          <p className="max-w-[30ch] text-cream/55" data-reveal="up" data-reveal-delay="0.06">
+          <p className="max-w-[30ch] text-cream/65" data-reveal="up" data-reveal-delay="0.06">
             Мы не любим слово «натуральный». Вместо него — цифры, которые можно
             проверить.
           </p>
@@ -41,7 +41,7 @@ export function Numbers() {
                 </span>
                 <span className="text-[0.8125rem] text-gold">{item.unit}</span>
               </dt>
-              <dd className="mt-3 max-w-[16ch] text-[0.8125rem] leading-snug text-cream/50">
+              <dd className="mt-3 max-w-[16ch] text-[0.8125rem] leading-snug text-cream/62">
                 {item.label}
               </dd>
             </div>
@@ -65,7 +65,7 @@ export function Numbers() {
                 <h3 className="mt-5 font-sans text-[1.0625rem] font-medium tracking-[-0.01em]">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-[0.875rem] leading-[1.6] text-cream/55">
+                <p className="mt-2.5 text-[0.875rem] leading-[1.6] text-cream/65">
                   {item.body}
                 </p>
               </li>

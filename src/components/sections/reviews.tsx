@@ -24,7 +24,7 @@ export function Reviews() {
               первой коробки
             </h2>
           </div>
-          <p className="max-w-[26ch] text-cream/55" data-reveal="up" data-reveal-delay="0.1">
+          <p className="max-w-[26ch] text-cream/65" data-reveal="up" data-reveal-delay="0.1">
             Собираем всё, включая неудобное: жалобы на долгую доставку и просьбы
             вернуть матчу в постоянное меню.
           </p>
@@ -48,7 +48,11 @@ export function Reviews() {
                   key={`${review.name}-${index}`}
                   className="w-[80vw] shrink-0 rounded-[1.25rem] border border-cream/12 bg-ink/40 p-7 sm:w-[26rem] lg:w-[28rem]"
                 >
-                  <div className="flex gap-0.5 text-gold" aria-label={`Оценка ${review.rating} из 5`}>
+                  <div
+                    className="flex gap-0.5 text-gold"
+                    role="img"
+                    aria-label={`Оценка ${review.rating} из 5`}
+                  >
                     {Array.from({ length: review.rating }).map((_, star) => (
                       <Star key={star} className="size-3.5 fill-current" aria-hidden />
                     ))}
@@ -56,7 +60,7 @@ export function Reviews() {
                   <p className="mt-5 leading-[1.62] text-cream/78">{review.text}</p>
                   <footer className="mt-6 border-t border-cream/10 pt-4">
                     <p className="font-medium">{review.name}</p>
-                    <p className="mt-0.5 text-[0.8125rem] text-cream/45">{review.meta}</p>
+                    <p className="mt-0.5 text-[0.8125rem] text-cream/60">{review.meta}</p>
                   </footer>
                 </li>
               ))}

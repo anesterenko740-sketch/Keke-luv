@@ -23,7 +23,7 @@ export function Reasons() {
                 не экономим
               </h2>
               <p
-                className="lede mt-6 max-w-[26rem] text-cream/60"
+                className="lede mt-6 max-w-[26rem] text-cream/70"
                 data-reveal="up"
                 data-reveal-delay="0.12"
               >
@@ -61,7 +61,7 @@ export function Reasons() {
                 </span>
                 <div>
                   <h3 className="display-sm">{reason.title}</h3>
-                  <p className="mt-3.5 max-w-[46ch] leading-[1.62] text-cream/62">
+                  <p className="mt-3.5 max-w-[46ch] leading-[1.62] text-cream/70">
                     {reason.body}
                   </p>
                 </div>

@@ -72,7 +72,7 @@ export function CartDrawer() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="font-medium">{cookie.name}</p>
-                        <p className="mt-0.5 text-[0.8125rem] text-espresso/50">
+                        <p className="mt-0.5 text-[0.8125rem] text-espresso/62">
                           {BRAND.weightGrams} г · {formatPrice(cookie.price)}
                         </p>
                         <div className="mt-3 flex items-center justify-between gap-3">
@@ -100,7 +100,7 @@ export function CartDrawer() {
                           <button
                             type="button"
                             onClick={() => remove(line.slug)}
-                            className="text-[0.8125rem] text-espresso/45 underline-offset-4 transition-colors duration-200 hover:text-berry hover:underline"
+                            className="text-[0.8125rem] text-espresso/60 underline-offset-4 transition-colors duration-200 hover:text-berry hover:underline"
                           >
                             Убрать
                           </button>
@@ -134,7 +134,7 @@ export function CartDrawer() {
                 <button
                   type="button"
                   onClick={clear}
-                  className="w-full text-center text-[0.8125rem] text-espresso/45 underline-offset-4 transition-colors duration-200 hover:text-espresso hover:underline"
+                  className="w-full text-center text-[0.8125rem] text-espresso/60 underline-offset-4 transition-colors duration-200 hover:text-espresso hover:underline"
                 >
                   Очистить корзину
                 </button>

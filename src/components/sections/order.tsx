@@ -91,7 +91,7 @@ export function Order() {
               data-reveal-delay="0.14"
             >
               <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-cream/55">
+                <dt className="text-cream/68">
                   {count > 0
                     ? `${count} ${plural(count, ["печенье", "печенья", "печений"])}`
                     : "Корзина пуста"}
@@ -99,19 +99,19 @@ export function Order() {
                 <dd className="tabular-nums">{formatPrice(total)}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-cream/55">Доставка</dt>
+                <dt className="text-cream/68">Доставка</dt>
                 <dd className="tabular-nums">
                   {delivery === 0 ? "бесплатно" : formatPrice(delivery)}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 border-t border-cream/15 pt-4">
-                <dt className="text-cream/55">Итого</dt>
+                <dt className="text-cream/68">Итого</dt>
                 <dd className="display-sm tabular-nums">{formatPrice(total + delivery)}</dd>
               </div>
             </dl>
 
             {count > 0 ? (
-              <ul className="mt-6 space-y-1.5 text-[0.8125rem] text-cream/45">
+              <ul className="mt-6 space-y-1.5 text-[0.8125rem] text-cream/60">
                 {lines.map((line) => {
                   const cookie = COOKIES.find((item) => item.slug === line.slug);
                   if (!cookie) return null;
@@ -123,7 +123,7 @@ export function Order() {
                 })}
               </ul>
             ) : (
-              <p className="mt-6 text-[0.8125rem] text-cream/45">
+              <p className="mt-6 text-[0.8125rem] text-cream/60">
                 Можно оформить заявку и без корзины — соберём набор по телефону.
               </p>
             )}
@@ -155,7 +155,7 @@ export function Order() {
               <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-8">
                 <div className="grid gap-8 sm:grid-cols-2">
                   <div>
-                    <Label htmlFor="order-name" className="text-cream/50">
+                    <Label htmlFor="order-name" className="text-cream/68">
                       Имя
                     </Label>
                     <Input
@@ -163,7 +163,7 @@ export function Order() {
                       name="name"
                       autoComplete="name"
                       placeholder="Анна"
-                      className="mt-2 text-cream placeholder:text-cream/30"
+                      className="mt-2 text-cream placeholder:text-cream/50"
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? "err-name" : undefined}
                     />
@@ -171,7 +171,7 @@ export function Order() {
                   </div>
 
                   <div>
-                    <Label htmlFor="order-phone" className="text-cream/50">
+                    <Label htmlFor="order-phone" className="text-cream/68">
                       Телефон
                     </Label>
                     <Input
@@ -181,7 +181,7 @@ export function Order() {
                       inputMode="tel"
                       autoComplete="tel"
                       placeholder="+7 900 000-00-00"
-                      className="mt-2 text-cream placeholder:text-cream/30"
+                      className="mt-2 text-cream placeholder:text-cream/50"
                       aria-invalid={Boolean(errors.phone)}
                       aria-describedby={errors.phone ? "err-phone" : undefined}
                     />
@@ -190,7 +190,7 @@ export function Order() {
                 </div>
 
                 <div>
-                  <Label htmlFor="order-address" className="text-cream/50">
+                  <Label htmlFor="order-address" className="text-cream/68">
                     Адрес доставки
                   </Label>
                   <Input
@@ -198,7 +198,7 @@ export function Order() {
                     name="address"
                     autoComplete="street-address"
                     placeholder="Улица, дом, квартира"
-                    className="mt-2 text-cream placeholder:text-cream/30"
+                    className="mt-2 text-cream placeholder:text-cream/50"
                     aria-invalid={Boolean(errors.address)}
                     aria-describedby={errors.address ? "err-address" : undefined}
                   />
@@ -206,7 +206,7 @@ export function Order() {
                 </div>
 
                 <div>
-                  <Label htmlFor="order-comment" className="text-cream/50">
+                  <Label htmlFor="order-comment" className="text-cream/68">
                     Комментарий — необязательно
                   </Label>
                   <Textarea
@@ -214,7 +214,7 @@ export function Order() {
                     name="comment"
                     rows={3}
                     placeholder="Ко времени, без орехов, позвонить заранее"
-                    className="mt-2 text-cream placeholder:text-cream/30"
+                    className="mt-2 text-cream placeholder:text-cream/50"
                   />
                 </div>
 
@@ -238,7 +238,7 @@ export function Order() {
                       </>
                     )}
                   </Button>
-                  <p className="max-w-[30ch] text-[0.75rem] leading-relaxed text-cream/40">
+                  <p className="max-w-[30ch] text-[0.75rem] leading-relaxed text-cream/60">
                     Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
                   </p>
                 </div>

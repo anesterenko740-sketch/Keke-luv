@@ -71,11 +71,7 @@ export function SiteHeader() {
         )}
       >
         <div className="shell flex h-[4.5rem] items-center justify-between gap-6 lg:h-[5.25rem]">
-          <a
-            href="#top"
-            className="shrink-0 transition-opacity duration-300 hover:opacity-70"
-            aria-label={`${BRAND.name} — на главную`}
-          >
+          <a href="#top" className="shrink-0 transition-opacity duration-300 hover:opacity-70">
             <Wordmark className="h-6 w-auto lg:h-[1.75rem]" />
           </a>
 
@@ -176,7 +172,7 @@ export function SiteHeader() {
                     onClick={() => setMenuOpen(false)}
                     className="display-md flex items-baseline gap-5 py-3 transition-colors duration-300 hover:text-gold"
                   >
-                    <span className="font-sans text-[0.6875rem] tracking-[0.2em] text-cream/35 tabular-nums">
+                    <span className="font-sans text-[0.6875rem] tracking-[0.2em] text-cream/60 tabular-nums">
                       0{index + 1}
                     </span>
                     {item.label}

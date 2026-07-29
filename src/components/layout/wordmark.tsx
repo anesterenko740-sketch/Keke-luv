@@ -14,7 +14,10 @@ export function Wordmark({ className }: { className?: string }) {
         >
           кукис
         </span>
-        <span className="mt-[0.28em] text-[0.36em] leading-none font-medium tracking-[0.30em] text-current/55 uppercase">
+        <span
+          className="mt-[0.28em] text-[0.36em] leading-none font-medium tracking-[0.30em] text-current/70 uppercase"
+          aria-hidden
+        >
           нью-йоркское печенье
         </span>
       </span>

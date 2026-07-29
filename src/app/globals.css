@@ -193,12 +193,64 @@
    анимации
    -------------------------------------------------------------------------- */
 
-[data-reveal] {
+/* Прячем блоки только там, где движение реально включится: без JS и при
+   reduce-motion контент остаётся видимым, мигания нет. */
+.motion [data-reveal] {
   opacity: 0;
 }
 
-.js-off [data-reveal] {
-  opacity: 1;
+/* Первый экран анимируется без JavaScript — GSAP на критическом пути не нужен. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.6rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Крупные текстовые блоки первого экрана поднимаются без проявления:
+   элемент виден сразу, поэтому LCP не ждёт конца анимации. */
+@keyframes rise-only {
+  from {
+    transform: translate3d(0, 1.1rem, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lift-line {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Тайминги входа держим короткими: самый крупный текстовый блок первого
+   экрана — это LCP-элемент, и длинная задержка честно портит метрику. */
+.motion .enter {
+  opacity: 0;
+  animation: rise-in 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--enter-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.motion .enter-soft {
+  animation: rise-only 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0s);
+  will-change: transform;
+}
+
+.motion .enter-line {
+  transform: translate3d(0, 108%, 0);
+  animation: lift-line 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--enter-delay, 0s);
+  will-change: transform;
 }
 
 @keyframes marquee-x {
@@ -285,9 +337,13 @@
     transition-duration: 0.001ms !important;
   }
 
-  [data-reveal] {
+  [data-reveal],
+  .enter,
+  .enter-soft,
+  .enter-line {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
   }
 
   .marquee-track {

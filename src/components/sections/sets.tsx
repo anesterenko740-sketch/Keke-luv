@@ -120,7 +120,7 @@ export function Sets() {
                     <span
                       className={cn(
                         "mt-2 block text-[0.75rem]",
-                        isActive ? "text-milk/60" : "text-espresso/50",
+                        isActive ? "text-milk/70" : "text-espresso/62",
                       )}
                     >
                       {set.subtitle}
@@ -156,7 +156,7 @@ export function Sets() {
             >
               <div>
                 <p className="display-md tabular-nums">{formatPrice(total)}</p>
-                <p className="mt-1 text-[0.8125rem] text-espresso/50">
+                <p className="mt-1 text-[0.8125rem] text-espresso/62">
                   {size} {plural(size, ["печенье", "печенья", "печений"])} ·{" "}
                   {(size * BRAND.weightGrams) / 1000} кг ·{" "}
                   {total >= BRAND.freeDeliveryFrom ? "доставка бесплатно" : "доставка 390 ₽"}

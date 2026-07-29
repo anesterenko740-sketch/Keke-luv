@@ -1,16 +1,21 @@
 import type { Metadata, Viewport } from "next";
+import dynamic from "next/dynamic";
 import { Golos_Text, Prata } from "next/font/google";
 
 import "./globals.css";
 
 import { BRAND } from "@/lib/content";
 import { CartProvider } from "@/components/providers/cart";
-import { ScrollAnimations } from "@/components/providers/scroll-animations";
-import { SmoothScroll } from "@/components/providers/smooth-scroll";
-import { CartDrawer } from "@/components/cart/cart-drawer";
+import { Motion } from "@/components/providers/motion";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { JsonLd } from "@/components/seo/json-ld";
+
+// Ящик корзины и аккордеон нужны по клику, а не при первой отрисовке:
+// Radix уезжает из стартового бандла и не мешает первому кадру.
+const CartDrawer = dynamic(() =>
+  import("@/components/cart/cart-drawer").then((m) => m.CartDrawer),
+);
 
 const prata = Prata({
   weight: "400",
@@ -103,6 +108,16 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru" className={`${prata.variable} ${golos.variable}`}>
+      <head>
+        {/* Ставим флаг до первой отрисовки: скрытые блоки не мигают,
+            а без JS или при reduce-motion страница остаётся читаемой. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{matchMedia('(prefers-reduced-motion: no-preference)').matches&&document.documentElement.classList.add('motion')}catch(e){}",
+          }}
+        />
+      </head>
       <body className="grain antialiased">
         <a
           href="#catalog"
@@ -112,8 +127,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
 
         <CartProvider>
-          <SmoothScroll />
-          <ScrollAnimations />
+          <Motion />
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />
