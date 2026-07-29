@@ -159,9 +159,19 @@ for (const width of WIDTHS) {
   await page.getByRole("button", { name: "Оформить заказ" }).click();
   await page.waitForTimeout(1200);
   const done = await page.getByText("Приняли").isVisible().catch(() => false);
-  if (!done) problems.push("[func] форма не показала успешное состояние");
+  // В статической сборке бэкенда нет — там правильным исходом будет
+  // запасной сценарий с телефоном и Telegram, а не мнимый успех.
+  const fallback = await page
+    .getByText("Не получилось отправить заявку")
+    .isVisible()
+    .catch(() => false);
+  if (!done && !fallback) {
+    problems.push("[func] форма не показала ни успех, ни запасной сценарий");
+  }
   await page.screenshot({ path: `${OUT}/form-done.png` });
-  log(`✓ форма: валидация ${alerts} ошибок, успешная отправка ${done ? "ок" : "НЕТ"}`);
+  log(
+    `✓ форма: валидация ${alerts} ошибок, отправка → ${done ? "принято сервером" : fallback ? "запасной сценарий (бэкенда нет)" : "НИЧЕГО"}`,
+  );
 
   // 7. Заголовки и alt.
   const semantics = await page.evaluate(() => {

@@ -15,11 +15,18 @@ const securityHeaders = [
   },
 ];
 
+// KUKIS_STATIC=1 переключает сборку в статический экспорт: получается
+// папка с файлами, которую можно положить на любой хостинг без Node.
+const isStatic = process.env.KUKIS_STATIC === "1";
+
 const nextConfig: NextConfig = {
+  ...(isStatic ? { output: "export" as const, trailingSlash: true } : {}),
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
   images: {
+    // При экспорте оптимизировать некому — фотографии жмём заранее.
+    unoptimized: isStatic,
     formats: ["image/avif", "image/webp"],
     deviceSizes: [360, 420, 640, 768, 1024, 1280, 1536, 1920, 2560],
     imageSizes: [96, 128, 192, 256, 384, 512],
@@ -27,20 +34,17 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
-  async headers() {
-    return [
-      { source: "/:path*", headers: securityHeaders },
-      {
-        source: "/images/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-    ];
-  },
 };
+
+// Заголовки задаёт сервер; в статическом экспорте их берёт на себя .htaccess.
+if (!isStatic) {
+  nextConfig.headers = async () => [
+    { source: "/:path*", headers: securityHeaders },
+    {
+      source: "/images/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+    },
+  ];
+}
 
 export default nextConfig;

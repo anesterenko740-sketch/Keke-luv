@@ -25,6 +25,7 @@ export function Order() {
   const { lines, total, count, clear } = useCart();
   const [errors, setErrors] = React.useState<Errors>({});
   const [status, setStatus] = React.useState<"idle" | "sending" | "done" | "error">("idle");
+  const [fallback, setFallback] = React.useState("");
   const formRef = React.useRef<HTMLFormElement>(null);
 
   const delivery = total >= BRAND.freeDeliveryFrom || total === 0 ? 0 : 390;
@@ -54,11 +55,40 @@ export function Order() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, lines, total }),
       });
-      if (!response.ok) throw new Error("bad status");
+      // Хостинги с SPA-редиректом отвечают 200 и HTML на любой путь.
+      // Без этой проверки форма отрапортует об успехе и потеряет заказ.
+      const type = response.headers.get("content-type") ?? "";
+      if (!response.ok || !type.includes("application/json")) {
+        throw new Error("нет обработчика заявок");
+      }
+      const result: unknown = await response.json();
+      if (!(typeof result === "object" && result !== null && "ok" in result && result.ok)) {
+        throw new Error("обработчик не подтвердил приём");
+      }
       setStatus("done");
       clear();
       formRef.current?.reset();
     } catch {
+      // Статическая сборка без бэкенда или сеть упала: заявку не теряем —
+      // отдаём человеку телефон и готовое сообщение в Telegram.
+      setFallback(
+        [
+          `Заказ с сайта. ${data.name}, ${data.phone}.`,
+          `Адрес: ${data.address}.`,
+          lines.length
+            ? `Состав: ${lines
+                .map((line) => {
+                  const cookie = COOKIES.find((item) => item.slug === line.slug);
+                  return cookie ? `${cookie.name} × ${line.qty}` : null;
+                })
+                .filter(Boolean)
+                .join(", ")}.`
+            : "",
+          data.comment ? `Комментарий: ${data.comment}` : "",
+        ]
+          .filter(Boolean)
+          .join(" "),
+      );
       setStatus("error");
     }
   }
@@ -244,9 +274,29 @@ export function Order() {
                 </div>
 
                 {status === "error" ? (
-                  <p role="alert" className="text-[0.875rem] text-gold">
-                    Не удалось отправить. Позвоните нам — {BRAND.phone}.
-                  </p>
+                  <div role="alert" className="rounded-2xl border border-gold/30 bg-ink/40 p-5">
+                    <p className="text-[0.9375rem] text-gold">
+                      Не получилось отправить заявку с сайта.
+                    </p>
+                    <p className="mt-2 text-[0.875rem] text-cream/70">
+                      Заказ не потерян — позвоните или отправьте его в Telegram,
+                      сообщение уже собрано.
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      <Button asChild size="sm" variant="cream">
+                        <a href={`tel:${BRAND.phoneHref}`}>{BRAND.phone}</a>
+                      </Button>
+                      <Button asChild size="sm" variant="outline" className="text-cream">
+                        <a
+                          href={`https://t.me/share/url?url=${encodeURIComponent(BRAND.url)}&text=${encodeURIComponent(fallback)}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Отправить в Telegram
+                        </a>
+                      </Button>
+                    </div>
+                  </div>
                 ) : null}
               </form>
             )}
